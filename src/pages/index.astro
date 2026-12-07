@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import Entry from '../components/Entry.astro';
+import { getTimeline } from '../lib';
+const entries = await getTimeline();
+---
+<Base>
+  {entries.length === 0 && <p class="empty">Nothing here yet.</p>}
+  {entries.map((e) => <Entry entry={e} />)}
+</Base>

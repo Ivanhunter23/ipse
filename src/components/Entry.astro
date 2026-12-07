@@ -1,0 +1,26 @@
+---
+import { render } from 'astro:content';
+import { formatDate, formatTime } from '../lib';
+const { entry } = Astro.props;
+const isPost = entry.collection === 'posts';
+const href = `/${entry.collection}/${entry.id}/`;
+const { Content } = isPost ? { Content: null } : await render(entry);
+---
+{isPost ? (
+  <div class="entry post">
+    <div class="meta">{formatDate(entry.data.date)} · Post</div>
+    <h2><a href={href}>{entry.data.title}</a></h2>
+    {entry.data.description && <p>{entry.data.description}</p>}
+  </div>
+) : (
+  <div class="entry thought">
+    <div class="meta">
+      <a href={href}>{formatDate(entry.data.date)}, {formatTime(entry.data.date)}</a>
+      {entry.data.tags.map((t: string) => <span class="tag">#{t}</span>)}
+    </div>
+    <div class="body">
+      {Content && <Content />}
+      {entry.data.image && <img src={entry.data.image} alt="" loading="lazy" />}
+    </div>
+  </div>
+)}

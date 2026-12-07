@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import Entry from '../../components/Entry.astro';
+import { getThoughts } from '../../lib';
+export async function getStaticPaths() {
+  return (await getThoughts()).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<Base title="Thought">
+  <Entry entry={entry} />
+  <p class="meta"><a href="/thoughts/">← All thoughts</a></p>
+</Base>

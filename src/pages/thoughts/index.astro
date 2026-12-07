@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import Entry from '../../components/Entry.astro';
+import { getThoughts } from '../../lib';
+const entries = await getThoughts();
+---
+<Base title="Thoughts">
+  {entries.length === 0 && <p class="empty">No thoughts yet.</p>}
+  {entries.map((e) => <Entry entry={e} />)}
+</Base>

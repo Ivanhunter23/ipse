@@ -1,0 +1,72 @@
+---
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+interface Props { title?: string; description?: string }
+const { title, description = SITE_DESCRIPTION } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
+const path = Astro.url.pathname;
+const active = (p: string) => (p === '/' ? path === '/' : path.startsWith(p)) ? 'active' : '';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">{SITE_TITLE}</a>
+      <nav>
+        <a class={active('/')} href="/">All</a>
+        <a class={active('/thoughts')} href="/thoughts/">Thoughts</a>
+        <a class={active('/posts')} href="/posts/">Posts</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer>
+      <a href="/rss.xml">RSS</a>
+    </footer>
+  </body>
+</html>
+<style is:global>
+  :root {
+    --bg: #fbfaf7; --fg: #1d1c1a; --muted: #77736b; --line: #e7e3da; --accent: #b4532a;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161513; --fg: #ebe7df; --muted: #9a958b; --line: #2c2a26; --accent: #e08a5f; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto; max-width: 40rem; padding: 2rem 1.25rem 4rem;
+    background: var(--bg); color: var(--fg);
+    font: 17px/1.65 ui-serif, Georgia, 'Iowan Old Style', serif;
+  }
+  a { color: var(--accent); }
+  header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2.5rem; }
+  .brand { font-size: 1.5rem; font-weight: 700; color: var(--fg); text-decoration: none; letter-spacing: -0.02em; }
+  nav { display: flex; gap: 1rem; font: 0.95rem system-ui, sans-serif; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a.active, nav a:hover { color: var(--fg); }
+  footer { margin-top: 4rem; font: 0.85rem system-ui, sans-serif; color: var(--muted); }
+  footer a { color: var(--muted); }
+  img { max-width: 100%; height: auto; border-radius: 6px; }
+  .meta { font: 0.85rem system-ui, sans-serif; color: var(--muted); }
+  .meta a { color: var(--muted); text-decoration: none; }
+  .entry { padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+  .entry:first-child { padding-top: 0; }
+  .entry h2 { margin: 0.2rem 0 0.4rem; font-size: 1.35rem; line-height: 1.3; }
+  .entry h2 a { color: var(--fg); text-decoration: none; }
+  .entry h2 a:hover { color: var(--accent); }
+  .entry p { margin: 0.4rem 0; }
+  .thought .body > :first-child { margin-top: 0.3rem; }
+  .tag { margin-left: 0.5rem; }
+  article h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.5rem; letter-spacing: -0.01em; }
+  article .cover { margin: 1.5rem 0; }
+  blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid var(--line); color: var(--muted); }
+  pre { overflow-x: auto; padding: 1rem; border-radius: 6px; background: var(--line); font-size: 0.85rem; }
+  .empty { color: var(--muted); font-style: italic; }
+</style>
